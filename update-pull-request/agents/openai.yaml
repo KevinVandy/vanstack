@@ -1,0 +1,4 @@
+interface:
+  display_name: "Update pull request"
+  short_description: "Refresh a pull request after follow-up commits"
+  default_prompt: "Update the current pull request to match its latest commits without changing review conversations."
