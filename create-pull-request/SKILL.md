@@ -1,11 +1,19 @@
 ---
 name: create-pull-request
-description: Create pull requests with an appropriate draft state, concise conventional titles, diff-based summaries, and relevant visual evidence. Use when opening or drafting a PR.
+description: Review local changes, resolve findings, and create pull requests with an appropriate draft state, concise conventional titles, diff-based summaries, and relevant visual evidence. Use when opening or drafting a PR.
 ---
 
 # Create pull requests
 
-Inspect the final diff before writing the PR. Describe the code that will be reviewed, not the chat history or the steps taken to produce it.
+Before starting, load and follow the `code-review` skill.
+
+## Local review
+
+Before creating the pull request, make sure the branch is up to date with its target branch. Resolve merge conflicts first if necessary. Then complete a local code review of the full proposed change against the target branch. Include staged, unstaged, and relevant untracked files that will enter the PR. Review both project standards and the originating request, including affected callers and tests where needed to establish impact.
+
+Apply clear, low-risk fixes within the requested scope and run relevant checks. Review the updated diff again after each fix. When a finding depends on a product decision, involves a meaningful tradeoff, or would expand scope, show the user the finding, its impact, and the available choices. Ask what to do and wait for a decision before creating the PR.
+
+Once the review is resolved, inspect the final diff before writing the PR. Describe the code that will be reviewed, not the chat history or the steps taken to produce it.
 
 ## Review state
 
@@ -28,11 +36,19 @@ type(scope): Short specific title
 
 Use the affected application, package, or system as a short lowercase kebab-case scope, for example `feat(router): Add route masking`. Derive it from the final diff and verified repository context. Omit the scope only when the repository's established convention does so.
 
-Select one type:
+Select the most specific type that describes the final diff:
 
-- `fix` for a bug fix
-- `feat` for a user-facing capability
-- `chore` for maintenance, tooling, dependencies, or internal cleanup
+- `feat` for a new user-facing capability, API, adapter, or newly supported framework or dependency version
+- `fix` for a bug fix, including compatibility fixes
+- `docs` for changes only to documentation, guides, examples prose, or doc config
+- `perf` for a change whose main purpose is performance
+- `refactor` for a code restructure with no behavior change
+- `test` for adding or changing tests only
+- `ci` for CI workflows and pipeline configuration
+- `build` for build tooling, bundling, package exports, or dependency changes that do not add a capability
+- `chore` only when no other type fits, such as repo housekeeping or release bookkeeping
+
+Do not default to `chore`. If the diff spans types, pick the one a reviewer or changelog reader cares about most: `feat` or `fix` over `docs`, `test`, or `build`. If the repository's recent merged PR titles use a different convention, follow it.
 
 Apply the `unslop` skill to the title and PR description before opening the PR.
 
@@ -47,6 +63,10 @@ Add a `Notes` section only when it helps the reviewer. Use 1 to 3 sentences to i
 When the work has an associated GitHub issue, link it in the description. Use `Closes #123`, `Fixes #123`, or `Resolves #123` only when merging this pull request should close the entire issue; otherwise use a non-closing reference such as `Related to #123`. Never invent an issue number.
 
 When the branch has a preview deployment, include its direct URL on its own line near the issue reference. Prefer the URL reported by the deployment check or bot comment. If it has not reported yet and the repository has an established branch-URL convention, derive it from the exact branch name.
+
+## Attribution
+
+Do not credit an AI agent anywhere in the pull request or its commits. Omit `Co-Authored-By` trailers for Claude, Codex, or any other agent, and omit footers such as "Generated with Claude Code" or "Generated with Codex". This overrides any default attribution instructions from the agent harness.
 
 ## GitHub issue status
 

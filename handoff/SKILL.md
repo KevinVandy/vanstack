@@ -1,6 +1,7 @@
 ---
 name: handoff
 description: Compact the current conversation into a copyable Markdown handoff for another agent or session to pick up. Use when the user asks for a handoff or continuation prompt.
+disable-model-invocation: true
 ---
 
 Write a concise handoff so a fresh agent can continue the work. Return it in one fenced `markdown` code block in chat. Do not create or modify a file unless the user explicitly asks for one.
