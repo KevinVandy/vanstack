@@ -2,7 +2,7 @@
 
 Personal agent skills for GitHub-based TypeScript and TanStack work. Each top-level directory is one skill and contains a `SKILL.md` entry point.
 
-This repository began with selected material from [TAC-Insight/sharable-skills](https://github.com/TAC-Insight/sharable-skills). The issue and pull-request workflow has been adapted from Linear to GitHub Issues, the `code-review` and `tdd` skills were added later, and `teach` and `to-spec` were adapted from [mattpocock/skills](https://github.com/mattpocock/skills). The remaining general skills retain their original structure.
+This repository began with selected material from [TAC-Insight/sharable-skills](https://github.com/TAC-Insight/sharable-skills). The issue and pull-request workflow has been adapted from Linear to GitHub Issues, the `code-review` and `tdd` skills were added later, and `teach`, `to-spec`, and `retro` were adapted from [mattpocock/skills](https://github.com/mattpocock/skills). The remaining general skills retain their original structure.
 
 ## Install
 
