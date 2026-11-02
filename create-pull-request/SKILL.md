@@ -1,15 +1,19 @@
 ---
 name: create-pull-request
-description: Review local changes, resolve findings, and create pull requests with an appropriate draft state, concise conventional titles, diff-based summaries, and relevant visual evidence. Use when opening or drafting a PR.
+description: Use this skill when creating a new pull request.
 ---
 
 # Create pull requests
+
+Open a pull request only when the user asks for one. Until then, keep new work local so the user can review it, and commit or push a new branch only as part of creating its PR. Once the PR exists, the `update-pull-request` skill keeps it current.
 
 Before starting, load and follow the `code-review` skill.
 
 ## Local review
 
 Before creating the pull request, make sure the branch is up to date with its target branch. Resolve merge conflicts first if necessary. Then complete a local code review of the full proposed change against the target branch. Include staged, unstaged, and relevant untracked files that will enter the PR. Review both project standards and the originating request, including affected callers and tests where needed to establish impact.
+
+If available, use 2 sub-agents to perform the local review. Use codex Sol 6.1 (fallback to smartest available gpt model like Terra) for 1 review agent, and Claude Opus 5.5 (fallback to smartest available claude) for the other. Then compare their findings and give back 1 unified review.
 
 Apply clear, low-risk fixes within the requested scope and run relevant checks. Review the updated diff again after each fix. When a finding depends on a product decision, involves a meaningful tradeoff, or would expand scope, show the user the finding, its impact, and the available choices. Ask what to do and wait for a decision before creating the PR.
 
@@ -54,6 +58,8 @@ Apply the `unslop` skill to the title and PR description before opening the PR.
 
 ## Description
 
+When the repository has a pull request template, such as `.github/pull_request_template.md`, fill in its sections in order and check only the checklist items that are true. The rules below apply to the summary section.
+
 Write a few bullet points summarizing the final code changes. Keep each bullet concrete and useful to a reviewer. Do not include a full narrative, implementation history, or context that exists only in the chat thread.
 
 Do not add a `Validation`, `Testing`, or `Test plan` section. When a verification result materially helps the reviewer, include it in a summary bullet or the optional `Notes` section without creating a separate validation heading.
@@ -77,3 +83,7 @@ After GitHub confirms creation, verify that the pull request links the intended 
 Attach visual evidence only when it helps a reviewer assess a visible change. Crop or frame it around the relevant interface so text and controls stay readable after upload. For an interaction, animation, or responsive transition, prefer one short recording or GIF when the available tools produce readable output. Otherwise, prefer one screenshot. Never attach more than three visual artifacts, and do not add them when there is no useful visual result.
 
 Prefer GitHub CLI 2.99.0 or newer for media uploads. Reference each local path in the Markdown body, then pass the same file with the repeatable `--attach` flag to `gh pr create` or `gh pr edit`; GitHub rewrites the local reference to the uploaded asset. For images, `--attach "path#alt text"` supplies alt text. Attach videos without the `#alt text` suffix because the CLI rejects it. Check `gh version` before falling back to browser upload. When `gh` came from Homebrew and is too old, upgrade it with `brew upgrade gh` when the user has authorized software updates.
+
+## Babysit
+
+After GitHub confirms creation, load the `update-pull-request` skill and babysit (watch) the PR until it is done. Opening the PR is not the end of the task. It is the start of a review -> fix loop that continues until it is ready to merge. Agents won't auto-merge unless the user explicitly asks though. Humans usually merge.
