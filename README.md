@@ -2,26 +2,50 @@
 
 Personal agent skills for GitHub-based TypeScript and TanStack work. Each top-level directory is one skill and contains a `SKILL.md` entry point.
 
-This repository began with selected material from [TAC-Insight/sharable-skills](https://github.com/TAC-Insight/sharable-skills). The issue and pull-request workflow has been adapted from Linear to GitHub Issues, the `code-review` and `tdd` skills were added later, and `teach`, `to-spec`, and `retro` were adapted from [mattpocock/skills](https://github.com/mattpocock/skills). The remaining general skills retain their original structure.
+This repository began with selected material from [TAC-Insight/sharable-skills](https://github.com/TAC-Insight/sharable-skills) and is synced from it periodically. The issue and pull-request workflow has been adapted from Linear to GitHub Issues, and Fastweigh-specific skills and references are left out. The `code-review` and `tdd` skills were added later, and `teach`, `to-spec`, and `retro` were adapted from [mattpocock/skills](https://github.com/mattpocock/skills).
 
 ## Install
 
-Clone the repository to a stable location, then symlink each skill into the global skill directories used by Codex and Claude Code.
+Clone the repository to a stable location, then symlink each skill into the global skill directory of each agent host:
+
+- Claude Code: `~/.claude/skills`
+- Codex: `~/.codex/skills`
+- Grok: `~/.grok/skills`
+- OpenCode: `~/.config/opencode/skills`
 
 ```sh
 git clone https://github.com/KevinVandy/ai-skills.git ~/Documents/ai-skills
-mkdir -p ~/.codex/skills ~/.claude/skills
 
-for skill in ~/Documents/ai-skills/*/; do
-  name="$(basename "$skill")"
-  ln -sfn "$skill" ~/.codex/skills/"$name"
-  ln -sfn "$skill" ~/.claude/skills/"$name"
+for dest in ~/.claude/skills ~/.codex/skills ~/.grok/skills ~/.config/opencode/skills; do
+  mkdir -p "$dest"
+  # Remove links to skills that no longer exist in this repository.
+  find "$dest" -maxdepth 1 -type l -lname "$HOME/Documents/ai-skills/*" ! -exec test -e {} \; -delete
+  for skill in ~/Documents/ai-skills/*/; do
+    ln -sfn "$skill" "$dest/$(basename "$skill")"
+  done
 done
 ```
 
-Restart active agent sessions after linking so they discover the skills.
+Run the loop again after you pull a new or removed skill, because each skill needs its own link. Restart active agent sessions after linking so they discover the skills.
+
+Grok and OpenCode also read `~/.claude/skills`. They deduplicate skills by name, so the extra links are harmless.
 
 Host-managed skills remain in place. If a destination already exists and is not a symlink, inspect it before replacing it.
+
+### Global instructions
+
+Agents skip a skill for work they believe they already know. Add these lines to each host's global instruction file so the two always-on skills load every time:
+
+- Claude Code: `~/.claude/CLAUDE.md`
+- Codex: `~/.codex/AGENTS.md`
+- Grok: `~/.grok/AGENTS.md`
+- OpenCode: `~/.config/opencode/AGENTS.md`
+
+```markdown
+Before writing any prose for the user, load and follow the `unslop` skill.
+
+Before changing application code, load and follow the `make-code-changes` skill.
+```
 
 ## Contribute
 

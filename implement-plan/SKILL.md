@@ -1,30 +1,28 @@
 ---
 name: implement-plan
-description: Execute a confirmed implementation plan from chat, a plan file, or a GitHub issue. Use when the user says to implement, build, or start coding an agreed plan.
+description: 'Use this skill when starting or continuing code changes for a GitHub issue or an agreed plan, such as "work on #123", "implement this issue", or "build the plan". It fetches the issue, writes a local plan, keeps the issue current, and hands the code work to the standard change procedure.'
 ---
 
-# Implement a plan
+# Implement a plan or GitHub issue
 
-Treat the confirmed plan, any linked GitHub issue, and explicit user follow-ups as the implementation contract. When the plan references an issue, fetch it with `gh issue view` before changing code, including its comments and linked context.
+Treat the agreed plan, any linked GitHub issue, and explicit user follow-ups as the implementation contract. Follow explicit user instructions, including requests to plan only or wait before implementation.
 
-## Workspace and branch
+When the work has a GitHub issue, fetch it with `gh issue view <number> --comments` before changing code. Read its description, acceptance criteria, relevant comments, and linked issues, pull requests, and discussions. Check for an open pull request that already addresses it. Read the nearby code to establish the requested outcome.
 
-Start from the repository's freshly pulled default branch unless instructed otherwise. Use the current checkout when it has no pending changes; otherwise create a new worktree. Announce which worktree is in use.
+## Plan
 
-Create a branch with a short kebab-case name that describes the change. When an issue is linked, include its number, for example `fix/123-sorting-reset`. Announce the branch name in chat as soon as it is checked out. Keep the issue number attached to related branches, pull requests, and handoff notes.
+Load and follow the `plan-code-changes` skill at [../plan-code-changes/SKILL.md](../plan-code-changes/SKILL.md). Use the issue number as the task folder name when there is one, so the plan is `.tasks/<issue-number>/plan.md`, and put the issue link in the plan. When the agreed plan exists only in chat, write it to `plan.md` first. Do not commit the plan unless the repository already tracks `.tasks`.
+
+Begin implementation immediately after writing the plan. A request to work on an issue or implement a plan authorizes an initial implementation without separate plan approval. A request to plan only stops at the plan.
+
+## GitHub issue
+
+When implementation begins, assign the issue to the authenticated GitHub user with `gh issue edit <number> --add-assignee @me` when they have permission and it is unassigned. Drafting, refining, or confirming a plan does not trigger the assignment. Preserve labels, milestone, other assignees, and GitHub Project fields. If a GitHub update fails, continue the local work and report the skipped update.
+
+If the implementation changes the issue requirements, update the issue description and leave one concise comment that records the change before treating the revised contract as complete.
 
 ## Implement
 
-Before changing application code, load and follow the `tdd` skill at [../tdd/SKILL.md](../tdd/SKILL.md) for test scope, test-first implementation, and E2E coverage guidance.
+Load and follow the `make-code-changes` skill at [../make-code-changes/SKILL.md](../make-code-changes/SKILL.md) for the workspace, branch, tests, checks, browser verification, and final report.
 
-Follow the repository's own instructions (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`) and its package manager, lint, type-check, and test scripts. If a plan step proves wrong, adjust it, record the change in the plan file when one exists, and mention it in the final report.
-
-If local sign-in credentials are needed, look in `.env.local`. They are safe to use, but never echo their values in chat.
-
-If the implementation changes the requirements in a linked issue, update the issue description and leave one concise comment that records the change before treating the revised contract as complete.
-
-## Report
-
-Once the implementation works, post the full local URL to test, including the correct port and relevant route, such as an example or docs page. Share any test data used during development and short steps to verify the behavior. Report the checks run and their results.
-
-If the implementation does not work, post a concise description of the problem and the relevant error messages.
+Keep the issue number attached to the branch name, related pull requests, and handoff notes.

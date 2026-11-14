@@ -13,19 +13,19 @@ If an existing issue already covers the requested work, stop. Return its identif
 
 When the repository is unknown or GitHub access is unavailable, continue with a draft and state that the duplicate preflight could not run.
 
-Classify the work as `feat`, `fix`, `hotfix`, `chore`, or `spike`:
+Classify the work as `feat`, `bug`, `hotfix`, `chore`, or `spike`:
 
 - `feat`: new user-facing functionality
-- `fix`: a bug or defect
+- `bug`: a defect in existing behavior
 - `hotfix`: an urgent production fix that needs an expedited release
 - `chore`: maintenance, refactoring, tooling, dependencies, or internal work that users should not notice
 - `spike`: a focused investigation that reduces uncertainty before implementation is planned
 
-Use the exact title shape `type(scope): Short specific title`. The scope is the affected application, package, or system. Derive a short lowercase kebab-case scope from verified request or repository context. Use sentence case after the colon and omit a trailing period.
+Use the exact title shape `type(scope): Short specific title`. The scope is the affected application, package, or system. Derive a short lowercase kebab-case scope from verified request or repository context. Use sentence case after the colon and omit a trailing period. Issues use `bug` where pull requests and commits use `fix`; do not title an issue `fix(...)`.
 
 Start the description with a direct one- or two-sentence summary of the problem and requested outcome. Then follow exactly one format branch:
 
-- For `feat`, `fix`, or `hotfix`, read [references/behavior-ticket.md](references/behavior-ticket.md).
+- For `feat`, `bug`, or `hotfix`, read [references/behavior-ticket.md](references/behavior-ticket.md).
 - For `chore` or `spike`, read [references/chore-ticket.md](references/chore-ticket.md).
 
 Add an optional `## Out of scope` section when naming excluded adjacent work prevents a likely misunderstanding or scope expansion. Use short bullets. Place it after the format-specific content and before acceptance criteria. Omit it when the ticket boundary is already clear.

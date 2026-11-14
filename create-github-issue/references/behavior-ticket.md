@@ -1,6 +1,6 @@
-# Feature and fix tickets
+# Feature and bug tickets
 
-Use this format for `feat`, `fix`, and `hotfix` tickets.
+Use this format for `feat`, `bug`, and `hotfix` tickets.
 
 After the opening summary, add Gherkin when user-visible behavior or a business rule is clearer as an executable scenario. Skip Gherkin when it would only restate low-level technical implementation. Gherkin describes the core functionality, not an exhaustive test plan.
 
@@ -32,7 +32,7 @@ Include only risks and edge cases relevant to this ticket. Promote an item to an
 
 Add a `## Technical details` section only when verified technical facts change implementation or review. Use short bullets. Useful details include a confirmed root cause, library limitation, business-rule edge case, data migration constraint, or external API behavior. Leave out speculative causes, implementation prescriptions, file lists, code line numbers, and exhaustive change inventories.
 
-For `fix` and `hotfix`, include the root cause when verified. State an unknown root cause as an investigation need only when finding it is part of the ticket.
+For `bug` and `hotfix`, include the root cause when verified. State an unknown root cause as an investigation need only when finding it is part of the ticket.
 
 Put `## Acceptance criteria` at the bottom only when checkboxes add user-facing, testable completion checks. Write for a non-technical QA tester, product manager, or stakeholder. Each checkbox must make sense without access to the code or knowledge of the implementation.
 

@@ -1,19 +1,19 @@
 ---
 name: create-pull-request
-description: Use this skill when creating a new pull request.
+description: Review local changes, resolve findings, and create pull requests with an appropriate draft state, concise conventional titles, diff-based summaries, and relevant visual evidence. Use when opening or drafting a PR.
 ---
 
 # Create pull requests
 
-Open a pull request only when the user asks for one. Until then, keep new work local so the user can review it, and commit or push a new branch only as part of creating its PR. Once the PR exists, the `update-pull-request` skill keeps it current.
+Open a pull request only when the user asks for one. Until then, keep new work local so the user can review it, and commit or push a new branch only as part of creating its PR. Once the PR exists, the `update-pull-request` skill covers later changes and the `babysit-pull-request` skill covers CI and review.
 
 Before starting, load and follow the `code-review` skill.
 
 ## Local review
 
-Before creating the pull request, make sure the branch is up to date with its target branch. Resolve merge conflicts first if necessary. Then complete a local code review of the full proposed change against the target branch. Include staged, unstaged, and relevant untracked files that will enter the PR. Review both project standards and the originating request, including affected callers and tests where needed to establish impact.
+Before creating the pull request, make sure the branch is up to date with its target branch. Resolve merge conflicts first if necessary. Then complete a local code review of the full proposed change against its target branch. Include staged, unstaged, and relevant untracked files that will enter the PR. Review both project standards and the originating request, including affected callers and tests where needed to establish impact.
 
-If available, use 2 sub-agents to perform the local review. Use codex Sol 6.1 (fallback to smartest available gpt model like Terra) for 1 review agent, and Claude Opus 5.5 (fallback to smartest available claude) for the other. Then compare their findings and give back 1 unified review.
+Run the local review with two sub-agents in parallel, one on each provider. Load the `sub-agents` skill for the models. Compare their findings and return one unified review.
 
 Apply clear, low-risk fixes within the requested scope and run relevant checks. Review the updated diff again after each fix. When a finding depends on a product decision, involves a meaningful tradeoff, or would expand scope, show the user the finding, its impact, and the available choices. Ask what to do and wait for a decision before creating the PR.
 
@@ -80,10 +80,10 @@ After GitHub confirms creation, verify that the pull request links the intended 
 
 ## Visual evidence
 
-Attach visual evidence only when it helps a reviewer assess a visible change. Crop or frame it around the relevant interface so text and controls stay readable after upload. For an interaction, animation, or responsive transition, prefer one short recording or GIF when the available tools produce readable output. Otherwise, prefer one screenshot. Never attach more than three visual artifacts, and do not add them when there is no useful visual result.
+Attach visual evidence only when it helps a reviewer assess a visible change. Reuse captures from `.tasks/<id>/screenshots/` when they show the final state. To take a new one, load the `browser-testing` skill. Crop or frame it around the relevant interface so text and controls stay readable after upload. For an interaction, animation, or responsive transition, prefer one short recording or GIF when the available tools produce readable output. Otherwise, prefer one screenshot. Never attach more than three visual artifacts, and do not add them when there is no useful visual result.
 
 Prefer GitHub CLI 2.99.0 or newer for media uploads. Reference each local path in the Markdown body, then pass the same file with the repeatable `--attach` flag to `gh pr create` or `gh pr edit`; GitHub rewrites the local reference to the uploaded asset. For images, `--attach "path#alt text"` supplies alt text. Attach videos without the `#alt text` suffix because the CLI rejects it. Check `gh version` before falling back to browser upload. When `gh` came from Homebrew and is too old, upgrade it with `brew upgrade gh` when the user has authorized software updates.
 
 ## Babysit
 
-After GitHub confirms creation, load the `update-pull-request` skill and babysit (watch) the PR until it is done. Opening the PR is not the end of the task. It is the start of a review -> fix loop that continues until it is ready to merge. Agents won't auto-merge unless the user explicitly asks though. Humans usually merge.
+After GitHub confirms creation, load and follow the `babysit-pull-request` skill and babysit the PR until it is done. Opening the PR starts a review and fix loop that continues until the PR is ready to merge. Do not merge unless the user explicitly asks. People usually merge.

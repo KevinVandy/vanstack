@@ -1,0 +1,317 @@
+<!doctype html>
+<!--
+  Rich plan template.
+  Keep the <style> block and class names. Fill, repeat, or delete the sections in <main>.
+  Every fact on the page comes from plan.md. Replace all sample text, including this comment's examples.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan: Sample title</title>
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --panel: #ffffff;
+    --text: #1c1d1f;
+    --muted: #63666b;
+    --line: #dcddd9;
+    --accent: #1f6feb;
+    --accent-soft: #e6effd;
+    --good: #1a7f4b;
+    --good-soft: #e3f4ea;
+    --warn: #a15c00;
+    --warn-soft: #fbf0dc;
+    --bad: #b42318;
+    --bad-soft: #fde9e7;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141517;
+      --panel: #1d1f22;
+      --text: #e8e9ea;
+      --muted: #9a9ea5;
+      --line: #33363b;
+      --accent: #6ea8ff;
+      --accent-soft: #1b2a44;
+      --good: #5fcf8f;
+      --good-soft: #17301f;
+      --warn: #f0b458;
+      --warn-soft: #33270f;
+      --bad: #ff8a80;
+      --bad-soft: #3a1a17;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.55 var(--sans);
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 18px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 15px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); }
+  code { font: 13px var(--mono); background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .stamp { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+  .lede { font-size: 17px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .tag.good { background: var(--good-soft); color: var(--good); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+
+  /* Decision callout */
+  .decision { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; }
+  .decision.blocking { border-left-color: var(--bad); }
+  .decision p:last-child { margin-bottom: 0; }
+
+  /* Option cards */
+  .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .option { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .option.recommended { border-color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+  .option ul { margin: 8px 0 0; padding-left: 18px; }
+  .option li.pro::marker { content: "+  "; color: var(--good); }
+  .option li.con::marker { content: "\2212  "; color: var(--bad); }
+
+  /* Step list */
+  ol.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+  ol.steps > li { counter-increment: step; position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px 12px 52px; margin-bottom: 8px; }
+  ol.steps > li::before { content: counter(step); position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.steps .meta { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  ol.steps .meta b { color: var(--text); font-weight: 600; }
+
+  /* Flow */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px 28px; margin: 0; }
+  .flow .node { position: relative; flex: 1 1 130px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-weight: 600; font-size: 14px; }
+  .flow .node small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .flow .node.changed { border-color: var(--accent); background: var(--accent-soft); }
+  .flow .node:not(:last-child)::after { content: "\2192"; position: absolute; right: -22px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 400; }
+  @media (max-width: 640px) {
+    .flow { flex-direction: column; gap: 26px; }
+    .flow .node { flex: 0 0 auto; }
+    .flow .node:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -24px; transform: translateX(-50%); }
+  }
+
+  /* Figure */
+  figure { margin: 0 0 16px; }
+  figure.diagram { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+  figure.diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; color: var(--text); }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+  /* Mockup */
+  .mocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .mock { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .mock > header { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--bg); }
+  .mock-body { padding: 14px; display: grid; gap: 8px; }
+  .mock-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+  .mock-row > .grow { flex: 1; }
+  .mock-btn { display: inline-block; padding: 5px 12px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; }
+  .mock-btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .mock-input { flex: 1; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: 13px; }
+  .mock-new { outline: 2px dashed var(--accent); outline-offset: 2px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--bg); }
+  tr:last-child td { border-bottom: 0; }
+  table.files tr.group td { font-weight: 600; background: var(--bg); }
+  .table-wrap { overflow-x: auto; }
+
+  /* Phases */
+  .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .phase { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 10px; padding: 12px 14px; }
+  .phase .after { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
+  .phase ul { margin: 0; padding-left: 18px; font-size: 14px; }
+
+  ul.plain { margin: 0 0 12px; padding-left: 20px; }
+
+  @media print {
+    body { background: #fff; }
+    main { max-width: none; padding: 0; }
+    h2 { break-after: avoid; }
+    .panel, .decision, .option, ol.steps > li, .mock, .phase, figure { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>Sample title</h1>
+    <div class="stamp">
+      <span>Issue: <a href="https://github.com/">#000</a></span>
+      <span>Written 2026-01-01</span>
+      <span>Branch <code>feat/000-sample</code></span>
+      <span>Commit <code>abc1234</code></span>
+      <span>Source <code>.tasks/000/plan.md</code></span>
+    </div>
+  </header>
+
+  <section id="outcome">
+    <h2>Outcome</h2>
+    <p class="lede">What is true for the user when the work is done.</p>
+  </section>
+
+  <section id="decisions">
+    <h2>Open decisions</h2>
+    <div class="decision blocking">
+      <h3>Sample blocking decision <span class="tag bad">Blocking</span></h3>
+      <p>The question, the options, and the recommended answer with its reason.</p>
+    </div>
+    <div class="decision">
+      <h3>Sample decision</h3>
+      <p>A decision the work can continue without. State the default the plan uses.</p>
+    </div>
+  </section>
+
+  <section id="approach">
+    <h2>Approach</h2>
+    <p>The chosen design in a few sentences.</p>
+
+    <div class="options">
+      <div class="option recommended">
+        <h3>Option A <span class="tag good">Recommended</span></h3>
+        <p>One sentence that describes the option.</p>
+        <ul>
+          <li class="pro">A reason for it</li>
+          <li class="con">A cost of it</li>
+        </ul>
+      </div>
+      <div class="option">
+        <h3>Option B</h3>
+        <p>One sentence that describes the option.</p>
+        <ul>
+          <li class="pro">A reason for it</li>
+          <li class="con">The reason the plan rejects it</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure>
+      <div class="flow">
+        <div class="node">Stage one<small>What happens here</small></div>
+        <div class="node changed">Stage two<small>The stage this plan changes</small></div>
+        <div class="node">Stage three<small>What happens here</small></div>
+      </div>
+      <figcaption>Caption for the flow. The highlighted stage is the one that changes.</figcaption>
+    </figure>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 520 150" width="520" role="img" aria-label="Sample entity diagram" font-family="system-ui, sans-serif" font-size="13">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <rect x="10" y="40" width="150" height="70" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+        <text x="85" y="70" text-anchor="middle" font-weight="600" fill="currentColor">entity_a</text>
+        <text x="85" y="90" text-anchor="middle" fill="var(--muted)">id, name</text>
+        <rect x="360" y="40" width="150" height="70" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="435" y="70" text-anchor="middle" font-weight="600" fill="currentColor">entity_b</text>
+        <text x="435" y="90" text-anchor="middle" fill="var(--muted)">id, entity_a_id</text>
+        <line x1="160" y1="75" x2="358" y2="75" stroke="currentColor" marker-end="url(#arrow)"/>
+        <text x="259" y="66" text-anchor="middle" fill="var(--muted)">has many</text>
+      </svg>
+      <figcaption>Caption for the figure. Use an SVG figure only for content that branches or relates.</figcaption>
+    </figure>
+  </section>
+
+  <section id="mockups">
+    <h2>Screens</h2>
+    <div class="mocks">
+      <div class="mock">
+        <header><span>Before</span><span>Sample screen</span></header>
+        <div class="mock-body">
+          <div class="mock-row"><span class="grow">Sample row</span><span>Value</span></div>
+          <div class="mock-row"><span class="mock-input">Sample input</span><span class="mock-btn ghost">Cancel</span><span class="mock-btn">Save</span></div>
+        </div>
+      </div>
+      <div class="mock">
+        <header><span>After</span><span>Sample screen</span></header>
+        <div class="mock-body">
+          <div class="mock-row"><span class="grow">Sample row</span><span>Value</span><span class="tag good mock-new">New badge</span></div>
+          <div class="mock-row"><span class="mock-input">Sample input</span><span class="mock-btn ghost">Cancel</span><span class="mock-btn">Save</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption>The dashed outline marks what the change adds.</figcaption>
+  </section>
+
+  <section id="steps">
+    <h2>Steps</h2>
+    <ol class="steps">
+      <li>
+        <h3>Sample step</h3>
+        <p class="meta"><b>Files</b> <code>path/to/file-a.ts</code> <code>path/to/file-b.ts</code></p>
+        <p class="meta"><b>Check</b> The test or observation that shows this step works.</p>
+      </li>
+      <li>
+        <h3>Sample step</h3>
+        <p class="meta"><b>Files</b> <code>path/to/file-c.ts</code></p>
+        <p class="meta"><b>Check</b> The test or observation that shows this step works.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="phases">
+    <h2>Phases</h2>
+    <div class="phases">
+      <div class="phase">
+        <h3>PR 1: Sample phase</h3>
+        <p class="after">Starts first</p>
+        <ul><li>Steps 1 and 2</li></ul>
+      </div>
+      <div class="phase">
+        <h3>PR 2: Sample phase</h3>
+        <p class="after">After PR 1 merges</p>
+        <ul><li>Step 3</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="files">
+    <h2>Files</h2>
+    <div class="table-wrap">
+      <table class="files">
+        <thead><tr><th>File</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="2">Sample area</td></tr>
+          <tr><td><code>path/to/file-a.ts</code></td><td>What changes in this file</td></tr>
+          <tr><td><code>path/to/file-b.ts</code></td><td>What changes in this file <span class="tag">New</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="assumptions">
+    <h2>Assumptions</h2>
+    <ul class="plain">
+      <li>A gap the plan filled, and the source it was filled from.</li>
+    </ul>
+  </section>
+
+  <section id="verification">
+    <h2>Verification</h2>
+    <ul class="plain">
+      <li>A test, check, or browser path that shows the outcome holds.</li>
+    </ul>
+  </section>
+
+  <section id="out-of-scope">
+    <h2>Out of scope</h2>
+    <ul class="plain">
+      <li>Adjacent work this change leaves alone.</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>

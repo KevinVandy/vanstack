@@ -1,4 +1,3 @@
 interface:
   display_name: "Update pull request"
-  short_description: "Babysit a pull request through CI and AI review"
-  default_prompt: "Babysit the current pull request: fix failing checks and valid AI review findings, push each fix, and keep the title and description current."
+  short_description: "Push follow-up changes and keep the PR and GitHub issue current"
