@@ -18,7 +18,9 @@ For most E2E coverage, outline the intended scenarios before implementation and 
 1. Identify the intended behavior and the smallest case that shows the gap.
 2. Choose the narrowest existing test that exercises the real behavior, usually a Vitest unit test. Write one focused test that would catch the problem without copying implementation details.
 3. Run it against the original code. Confirm it fails for the intended reason. If it passes or fails for another reason, correct the test or reproduction first.
-4. Make the smallest in-scope code change that passes the test. Run the focused test again, then any nearby checks needed to catch a regression.
+4. Make the smallest in-scope code change that passes the test. Run the focused test again, then any nearby checks needed to catch a regression. Run the type check too: unit runners such as Vitest strip types without checking them, so a type error in a test file passes the test run.
+
+In a test that calls a function thousands of times, count calls with a plain counter, not `vi.fn()`. A mock keeps every call's arguments until the test ends, and the heap growth makes large loops time out on CI.
 
 If a useful automated test would require extensive setup, brittle mocks, slow infrastructure, unavailable production state, or unrelated fixture changes, use the closest executable check instead. State what it checks and why a lasting test was impractical. A script, command, browser reproduction, or focused integration check can provide the before-and-after signal.
 

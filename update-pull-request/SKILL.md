@@ -15,6 +15,8 @@ Identify the pull request, its base branch, and its head branch. Inspect the com
 
 Once a PR exists for a branch, keep the remote current. Commit and push each change you make on that branch right away, including CI fixes, review fixes, and follow-up work the user asks for. Keep changes local only when the user says they are experimenting or want to review first.
 
+When the PR has already merged, put new fixes in a small follow-up PR on a new branch off the default branch. The default branch takes changes only through PRs.
+
 Keep published history additive. Push new commits with a normal `git push`. Never force-push, use `--force-with-lease`, amend a published commit, rebase published commits, or reset the remote branch.
 
 Before each push, fetch the PR branch. Bots such as autofix-ci push formatting and generated-file commits to it. When the remote has commits you lack, rebase only your unpushed commits onto it, then rerun the checks its change can affect. If a normal push is still rejected, stop and report the divergence.
@@ -28,6 +30,8 @@ After every push to the PR branch, load and follow the `babysit-pull-request` sk
 After each push, compare the PR title and description with the complete diff. Update either field when follow-up commits make it incomplete, inaccurate, or inconsistent with the `create-pull-request` format. Do not add implementation history or describe changes that are absent from the final diff.
 
 When a deployment check reports a branch preview URL after the PR was created, add it as the `create-pull-request` description rules say.
+
+When a push changes shipped library code, measure again and update the `Bundle size` section as the `create-pull-request` skill describes.
 
 ## Keep the GitHub issue current
 

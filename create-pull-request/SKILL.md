@@ -1,6 +1,6 @@
 ---
 name: create-pull-request
-description: Review local changes, resolve findings, and create pull requests with an appropriate draft state, concise conventional titles, diff-based summaries, and relevant visual evidence. Use when opening or drafting a PR.
+description: Use this skill when creating and opening a pull request or getting ready to open one.
 ---
 
 # Create pull requests
@@ -69,6 +69,27 @@ Add a `Notes` section only when it helps the reviewer. Use 1 to 3 sentences to i
 When the work has an associated GitHub issue, link it in the description. Use `Closes #123`, `Fixes #123`, or `Resolves #123` only when merging this pull request should close the entire issue; otherwise use a non-closing reference such as `Related to #123`. Never invent an issue number.
 
 When the branch has a preview deployment, include its direct URL on its own line near the issue reference. Prefer the URL reported by the deployment check or bot comment. If it has not reported yet and the repository has an established branch-URL convention, derive it from the exact branch name.
+
+## Bundle size
+
+When the PR changes code that a published library ships to its users, add a `Bundle size` section to the description with a delta table. A published library is a package released to a registry such as npm. Its shipped code is whatever its `exports`, `main`, or `module` entries reach. Changes limited to tests, docs, examples, CI, or dev-only tooling get no section.
+
+Measure with the repository's own size tooling, such as the `size-limit` entries in `package.json`, so the numbers match what CI enforces. Use every entry the change can affect. When the repository has no size tooling, bundle each changed package's main entry with esbuild (`--bundle --minify --format=esm`, framework peers external) and gzip the output.
+
+Measure the base from the target branch in a separate temporary worktree, built the same way, so the PR checkout stays untouched. Report bytes, name the compression the tool uses, and keep the sign on every change:
+
+```markdown
+## Bundle size
+
+Brotli, from `size-limit`. Base is `main` at `abc1234`.
+
+| Entry | Base | PR | Change |
+| --- | --- | --- | --- |
+| `HotkeyManager` | 7,842 B | 7,868 B | +26 B (+0.3%) |
+| React `useHotkey` | 8,771 B | 8,771 B | 0 B |
+```
+
+When every entry is unchanged, replace the table with one line, such as "No bundle size change across all 26 `size-limit` entries."
 
 ## Attribution
 

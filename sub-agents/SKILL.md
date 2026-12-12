@@ -5,21 +5,50 @@ description: Choose the provider, model, and reasoning effort for a sub-agent. U
 
 # Sub-agents
 
-This list is the single source for model choices. Other skills name the task and point here.
+This file is the single source for model choices. Other skills name the task and point here.
 
-- Local code review before a PR: run two reviewers in parallel, one on Claude Fable 5.2 and one on Codex GPT-6.1 Sol. Use each model's medium effort.
-- Computer use outside a browser page: Codex GPT-6.1 Terra on the fast service tier, low effort. Use it from any host.
-- Rich plan HTML, CSS, and JavaScript: low effort, on the provider you run on.
-  - Claude: Sonnet 5.5, or Haiku 5.5 when the work only fills the template.
-  - Codex: GPT-6.1 Terra, or GPT-6 Luna when the work only fills the template.
+## Choose the model
 
-Any other delegated task inherits the parent model.
+### Local code review before a PR
+
+We call this "the council". Run 3 reviewers in parallel, each at medium effort:
+
+- Claude Fable 5.2 - give a an additional focus to correctness
+- Codex GPT-6.3 Astra - give a an additional focus to code quality
+- Antigravity Gemini Neon 4 - give a an additional focus to performance and bundle size
+
+After all sub-agents have completed their initial review, have each sub-agent see each others results and let them comment and reflect on them compared to their own findings. But only you, the main agent, can analyze for the final decisions based on sub-agent findings and reflections.
+
+### Research Tasks
+
+Use Claude sub-agents for research tasks at what seems like appropriate effort. For large multi-step research, use Fable 5.2. For shorter lived research, use Opus 5.5.
+
+### Computer use outside a browser page
+
+Use Codex GPT-6.1 Terra on the fast service tier at low effort, from any host.
+
+### Rich plan HTML, CSS, and JavaScript
+
+Use low effort on the provider you run on. Pick the lighter model when the work only fills the template.
+
+| Provider | Default     | Template fill only |
+| -------- | ----------- | ------------------ |
+| Claude   | Sonnet 5.5  | Haiku 5.5          |
+| Codex    | GPT-6.2 Sol | GPT-6 Luna         |
+
+### Any other task
+
+The sub-agent inherits the parent model.
 
 ## Start the sub-agent
 
-Use the host's own sub-agent tool when the entry names a model from your provider. Use the host's cross-provider delegate tool when it names the other provider. In T3 Code that tool is `delegate_task`, and the fast service tier is `serviceTier: priority`.
+Use the host's own sub-agent tool when the model comes from your provider. Use the host's cross-provider delegate tool for any other provider. In T3 Code that tool is `delegate_task`, and the fast service tier is `serviceTier: priority`.
 
-When the named model is unavailable, such as on a lower plan, use the closest model that provider offers and name the substitute in your report. When the whole provider is unreachable, say so and do the work yourself if you can. Report computer use as blocked, because it has no fallback.
+### Fallbacks
+
+- **Model unavailable**, such as on a lower plan: use the closest model that provider offers, and name the substitute in your report.
+- **Provider unreachable**: say so, and do the work yourself if you can.
+- **Computer use**: report it as blocked. It has no fallback.
 
 ## Write the brief
 

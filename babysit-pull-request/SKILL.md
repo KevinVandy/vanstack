@@ -62,6 +62,8 @@ When a reviewer answers your reply, triage the answer as a new finding.
 
 Comments from people belong to people. Leave every reply, review, reaction, and resolution on a human thread to the user. Fix a human comment only when the user asks, and list open human threads in your report. Your own replies post under the user's account, so the script tags them `[you]`; a thread's starter shows whether it came from a bot or a person.
 
+When AI code review suggests updating docs, be careful not to turn the documentation into a product spec. Guides are meant to be human readable, not a complete spec.
+
 ## Finish the round
 
 Commit the round's fixes together and push. Then reply on the AI threads and resolve them. AI reviewers post a new round after each push, so return to the watch.

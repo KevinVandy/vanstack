@@ -25,4 +25,6 @@ If the implementation changes the issue requirements, update the issue descripti
 
 Load and follow the `make-code-changes` skill at [../make-code-changes/SKILL.md](../make-code-changes/SKILL.md) for the workspace, branch, tests, checks, browser verification, and final report.
 
+Branch in the main worktree when it is on the default branch and its only pending changes are inconsequential or temporary, such as a `.gitignore` edit, ignored notes, or a scratch file the work won't touch. Those changes ride along uncommitted on the new branch and stay out of every commit. Create a separate worktree only when the main worktree is on another branch or holds in-progress work that the new work could disturb.
+
 Keep the issue number attached to the branch name, related pull requests, and handoff notes.
