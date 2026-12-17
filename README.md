@@ -10,16 +10,19 @@ Clone the repository to a stable location, then symlink each skill into the glob
 
 - Claude Code: `~/.claude/skills`
 - Codex: `~/.codex/skills`
+- Antigravity: `~/.gemini/config/skills`
 - Grok: `~/.grok/skills`
 - OpenCode: `~/.config/opencode/skills`
 
 ```sh
 git clone https://github.com/KevinVandy/vanstack.git ~/Documents/vanstack
 
-for dest in ~/.claude/skills ~/.codex/skills ~/.grok/skills ~/.config/opencode/skills; do
+for dest in ~/.claude/skills ~/.codex/skills ~/.gemini/config/skills ~/.grok/skills ~/.config/opencode/skills; do
   mkdir -p "$dest"
   # Remove links to skills that no longer exist in this repository.
   find "$dest" -maxdepth 1 -type l -lname "$HOME/Documents/vanstack/*" ! -exec test -e {} \; -delete
+  # Remove links left over from the old ai-skills path.
+  find "$dest" -maxdepth 1 -type l -lname "$HOME/Documents/ai-skills*" -delete
   for skill in ~/Documents/vanstack/*/; do
     ln -sfn "$skill" "$dest/$(basename "$skill")"
   done
