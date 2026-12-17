@@ -28,3 +28,13 @@ Load and follow the `make-code-changes` skill at [../make-code-changes/SKILL.md]
 Branch in the main worktree when it is on the default branch and its only pending changes are inconsequential or temporary, such as a `.gitignore` edit, ignored notes, or a scratch file the work won't touch. Those changes ride along uncommitted on the new branch and stay out of every commit. Create a separate worktree only when the main worktree is on another branch or holds in-progress work that the new work could disturb.
 
 Keep the issue number attached to the branch name, related pull requests, and handoff notes.
+
+## Retro
+
+After the final report, look back over the work. Run a retro when any of these happened:
+
+- Something took much longer than it should have, such as a long search for a file, a slow or flaky check, or missing access to information.
+- Work had to be redone, such as an approach abandoned partway, a fix the review or CI sent back, or a correction from the user.
+- You learned something about the repository or the workflow that would make the next task go faster.
+
+When none of these happened, skip this section. Otherwise read and follow the `retro` skill at [../retro/SKILL.md](../retro/SKILL.md) on the current session. Propose changes to skills, repository instructions, checks, or docs that would prevent the same trouble next time, and apply only the ones the user picks.
