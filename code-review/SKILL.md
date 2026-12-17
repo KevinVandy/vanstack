@@ -22,10 +22,6 @@ For Standards, cite the exact project rule behind a violation. Use [code-smell p
 
 For Spec, compare each requirement with the changed behavior. Look for missing or partial behavior, incorrect implementations, and scope added without a reason in the request. Cite the requirement when available. If there is no written spec, review against the user's stated intent and say what evidence is missing rather than inventing requirements.
 
-Independent reviewers can examine the two axes in parallel when the agent host provides delegation and the task warrants it. The same review can run sequentially in one agent. Give each reviewer the scope and only the evidence needed for its axis, then check their claims against the code before reporting them.
-
 ## Report
 
 Report actionable findings under `Standards` and `Spec`. For each finding, give a code location when one exists, the rule or requirement, the concrete failure, and its impact. Mark maintainability concerns as suggestions. If an axis has no findings, say so. Note missing spec or standards sources, and state any checks you could not perform. Keep the axes separate so a pass on one does not hide a failure on the other.
-
-Adapted from [Matt Pocock's code-review skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md). See [LICENSE](LICENSE).

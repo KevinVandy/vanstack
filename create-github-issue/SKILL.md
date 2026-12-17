@@ -21,7 +21,7 @@ Classify the work as `feat`, `bug`, `hotfix`, `chore`, or `spike`:
 - `chore`: maintenance, refactoring, tooling, dependencies, or internal work that users should not notice
 - `spike`: a focused investigation that reduces uncertainty before implementation is planned
 
-Use the exact title shape `type(scope): Short specific title`. The scope is the affected application, package, or system. Derive a short lowercase kebab-case scope from verified request or repository context. Use sentence case after the colon and omit a trailing period. Issues use `bug` where pull requests and commits use `fix`; do not title an issue `fix(...)`.
+Write the title from [references/title.md](references/title.md): `type(scope): Short specific title`, using the classification above. Issues use `bug` where pull requests use `fix`.
 
 Start the description with a direct one- or two-sentence summary of the problem and requested outcome. Then follow exactly one format branch:
 

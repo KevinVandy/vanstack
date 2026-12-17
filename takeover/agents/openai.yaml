@@ -1,0 +1,3 @@
+interface:
+  display_name: "Takeover"
+  short_description: "Finish someone else's PR or branch and keep their credit"

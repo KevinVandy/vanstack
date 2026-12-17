@@ -114,6 +114,15 @@ One or two sentences summarizing your overall confidence. E.g.:
 
 > "The core rationale (A) is well-supported by direct PR and ticket evidence. The specific threshold value (100) is inferred from the surrounding context but not explicitly documented. The question of whether this was driven by a customer request could not be answered. No relevant issue tracker or long-form doc content surfaced, and real-time team chat search was unavailable."
 
+### Constraints for the change
+
+Include this section only when the user's question is a precursor to changing this code. Turn the findings into a constraint set for planning the change:
+
+- **Preserve:** {behavior or invariant the evidence says must stay}
+- **Change:** {what the evidence shows is safe or intended to change}
+- **Avoid:** {approaches the history shows were tried and rejected, or that broke before}
+- **Risk:** {what could regress, and which evidence points to it}
+
 ---
 
 ## Quality Check Before Returning

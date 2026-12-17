@@ -1,23 +1,17 @@
 ---
 name: sub-agents
-description: Choose the provider, model, and reasoning effort for a sub-agent. Use before delegating code review, computer use outside a browser page, or HTML, CSS, and JavaScript for a rich plan.
+description: Choose the provider, model, and reasoning effort for a sub-agent, and start it. Use before delegating research, computer use outside a browser page, or HTML, CSS, and JavaScript for a rich plan.
 ---
 
 # Sub-agents
 
-This file is the single source for model choices. Other skills name the task and point here.
+This file is the single source for model choices, except code review. Other skills name the task and point here.
 
 ## Choose the model
 
-### Local code review before a PR
+### Code review
 
-We call this "the council". Run 3 reviewers in parallel, each at medium effort:
-
-- Claude Fable 5.2 - give a an additional focus to correctness
-- Codex GPT-6.3 Astra - give a an additional focus to code quality
-- Antigravity Gemini Neon 4 - give a an additional focus to performance and bundle size
-
-After all sub-agents have completed their initial review, have each sub-agent see each others results and let them comment and reflect on them compared to their own findings. But only you, the main agent, can analyze for the final decisions based on sub-agent findings and reflections.
+The `council` skill owns the reviewers, their models, and the review loop. This file still covers starting them, fallbacks, and briefs.
 
 ### Research Tasks
 

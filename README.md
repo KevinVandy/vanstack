@@ -1,8 +1,8 @@
-# AI skills
+# vanstack
 
 Personal agent skills for GitHub-based TypeScript and TanStack work. Each top-level directory is one skill and contains a `SKILL.md` entry point.
 
-This repository began with selected material from [TAC-Insight/sharable-skills](https://github.com/TAC-Insight/sharable-skills) and is synced from it periodically. The issue and pull-request workflow has been adapted from Linear to GitHub Issues, and Fastweigh-specific skills and references are left out. The `code-review` and `tdd` skills were added later, and `teach`, `to-spec`, and `retro` were adapted from [mattpocock/skills](https://github.com/mattpocock/skills).
+This repository began with selected material from [TAC-Insight/sharable-skills](https://github.com/TAC-Insight/sharable-skills) and is synced from it periodically. The issue and pull-request workflow has been adapted from Linear to GitHub Issues, and Fastweigh-specific skills and references are left out. Skills adapted from other sources, such as [mattpocock/skills](https://github.com/mattpocock/skills), [pstack](https://github.com/cursor/plugins/tree/main/pstack), and [t3dotgg/tstack](https://github.com/t3dotgg/tstack), have a `README.md` and `LICENSE` beside their `SKILL.md`. The README names the source and links to its upstream history, so you can check for updates.
 
 ## Install
 
@@ -14,13 +14,13 @@ Clone the repository to a stable location, then symlink each skill into the glob
 - OpenCode: `~/.config/opencode/skills`
 
 ```sh
-git clone https://github.com/KevinVandy/ai-skills.git ~/Documents/ai-skills
+git clone https://github.com/KevinVandy/vanstack.git ~/Documents/vanstack
 
 for dest in ~/.claude/skills ~/.codex/skills ~/.grok/skills ~/.config/opencode/skills; do
   mkdir -p "$dest"
   # Remove links to skills that no longer exist in this repository.
-  find "$dest" -maxdepth 1 -type l -lname "$HOME/Documents/ai-skills/*" ! -exec test -e {} \; -delete
-  for skill in ~/Documents/ai-skills/*/; do
+  find "$dest" -maxdepth 1 -type l -lname "$HOME/Documents/vanstack/*" ! -exec test -e {} \; -delete
+  for skill in ~/Documents/vanstack/*/; do
     ln -sfn "$skill" "$dest/$(basename "$skill")"
   done
 done

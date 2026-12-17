@@ -14,5 +14,3 @@ Use these as prompts while reviewing changed code. Report a concern only when th
 - Message chains: Does a caller depend on a long navigation path through other objects?
 - Middle man: Does a new layer only forward calls without adding a useful boundary?
 - Refused bequest: Does a new subtype ignore much of the contract it inherits?
-
-Adapted from the code-smell list in [Matt Pocock's code-review skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md).

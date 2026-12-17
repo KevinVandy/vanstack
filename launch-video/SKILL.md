@@ -5,7 +5,7 @@ description: Plan, build, or revise a TanStack launch film, a HyperFrames video 
 
 # Launch video
 
-Each film lives in its own folder beside the TanStack repos, such as `../start-1-0-video` or `../hotkeys-1-0-video`. The folder's `DESIGN.md` holds the scene table and its `MUSIC.md` the beat map. Those two files win over this skill for anything film-specific.
+Each film lives in its own folder beside the TanStack repos, named `../<library>-<version>-video`, such as `../start-1-0-video`. The folder's `DESIGN.md` holds the scene table and its `MUSIC.md` the beat map. Those two files win over this skill for anything film-specific.
 
 ## Steps
 
@@ -40,9 +40,9 @@ Each film lives in its own folder beside the TanStack repos, such as `../start-1
 
 ## Visuals
 
-- Headlines and act titles use title case ("Hotkey Scopes."), as video titles do. The sentence-case rule from `unslop` is for documentation, not title slides. Captions, checklist rows and cards are sentences and keep sentence case.
+- Headlines and act titles use title case ("Built-In Caching."), as video titles do. The sentence-case rule from `unslop` is for documentation, not title slides. Captions, checklist rows and cards are sentences and keep sentence case.
 - Label chart segments on the segment itself, or on a short leader line beside it. A legend or a chip row elsewhere doesn't count.
-- For keyboard shortcuts, show Windows labels with Windows window chrome in at least half the scenes, macOS in the rest. Take labels from the library (`formatForDisplay(hotkey, { platform })`), not by hand.
+- When a scene shows platform-specific UI, such as key labels or window chrome, show Windows in at least half the scenes and macOS in the rest. Take platform-specific text from the library's own formatting API, not by hand.
 
 ## Gotchas
 

@@ -138,5 +138,3 @@ Glossaries, in particular, are an essential reference. Keep the canonical glossa
 ## `NOTES.md`
 
 The user will sometimes express preferences of how they want to be taught, or things you should keep in mind. This is the place to record those preferences, so you can refer back to them when designing lessons or working with the user.
-
-Adapted from [Matt Pocock's teach skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md). See [LICENSE](LICENSE).

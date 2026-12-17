@@ -1,0 +1,5 @@
+# Visual evidence
+
+Attach visual evidence only when it helps a reviewer assess a visible change. Reuse captures from `.tasks/<id>/screenshots/` when they show the final state. To take a new one, load the `browser-testing` skill. Crop or frame it around the relevant interface so text and controls stay readable after upload. For an interaction, animation, or responsive transition, prefer one short recording or GIF when the available tools produce readable output. Otherwise, prefer one screenshot. Never attach more than three visual artifacts, and do not add them when there is no useful visual result.
+
+Prefer GitHub CLI 2.99.0 or newer for media uploads. Reference each local path in the Markdown body, then pass the same file with the repeatable `--attach` flag to `gh pr create` or `gh pr edit`; GitHub rewrites the local reference to the uploaded asset. For images, `--attach "path#alt text"` supplies alt text. Attach videos without the `#alt text` suffix because the CLI rejects it. Check `gh version` before falling back to browser upload. When `gh` came from Homebrew and is too old, upgrade it with `brew upgrade gh` when the user has authorized software updates.

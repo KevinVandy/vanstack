@@ -28,12 +28,12 @@ Documentation serves the **reader**: a developer using the library who has never
 
 Content that belongs to the maintainers, not the reader, is a **leak**. Remove these:
 
-- Design history and rejected alternatives: "instead of a per-hotkey option", "we chose".
+- Design history and rejected alternatives: "instead of a per-item option", "we chose".
 - References to the branch, the pull request, the review, or "earlier".
 - Implementation details the reader can't act on, such as bundle size or internal helper names. Mention internals only when the reader must know them to use the API correctly.
 - Justifications aimed at maintainers, such as why a refactor was safe.
 
-Keep the reasons a reader needs to choose between options. "Use `target` for shortcuts that belong to one widget" is guidance; "we added `target` because scopes were too coarse" is history.
+Keep the reasons a reader needs to choose between options. "Use `strict: true` when unknown keys should throw" is guidance; "we added `strict` because users kept passing typos" is history.
 
 ### Write lists that stay true
 

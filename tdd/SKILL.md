@@ -25,5 +25,3 @@ In a test that calls a function thousands of times, count calls with a plain cou
 If a useful automated test would require extensive setup, brittle mocks, slow infrastructure, unavailable production state, or unrelated fixture changes, use the closest executable check instead. State what it checks and why a lasting test was impractical. A script, command, browser reproduction, or focused integration check can provide the before-and-after signal.
 
 Keep existing valid assertions intact. For flaky behavior, make the check deterministic where possible and record what signal it captures. Report the failing-before result, passing-after result, and any limits to the verification. If you could not observe a failing-before result, say so plainly.
-
-Adapted from [pstack's TDD skill](https://github.com/cursor/plugins/blob/main/pstack/skills/tdd/SKILL.md). See [LICENSE](LICENSE).

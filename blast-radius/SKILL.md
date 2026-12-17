@@ -38,12 +38,8 @@ Any safety fact you can't get to step 4, say so out loud. Don't write it up as s
 
 ## What to hand back
 
-- **What it does.** What changed, including the part that isn't obvious.
-- **The one fact it's safe because of.** State it, say which step you got it to, and show the proof. If you couldn't prove it, write unproven.
-- **Risks.** Only the real ones. Each names how it breaks, the `file:line`, how likely and how bad, and how to check. Paste the proof for the ones that matter.
-- **Cleared.** What you checked and why it's fine.
-- **Before you merge.** The cheapest test or repro that catches the real bug, including the script you wrote.
+Write the result from [references/report.md](references/report.md): what it does, the one fact it's safe because of, risks, what you cleared, and what to run before merging.
 
 Load and follow `unslop` before writing the result. Cite real code, and strip anything private before it goes anywhere public.
 
-**Reply:** the writeup above, with the one safety fact either proven or marked unproven.
+**Reply:** the writeup, with the one safety fact either proven or marked unproven.

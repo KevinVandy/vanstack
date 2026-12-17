@@ -1,0 +1,3 @@
+interface:
+  display_name: "Bundle size"
+  short_description: "Measure, report, and review shipped library size"

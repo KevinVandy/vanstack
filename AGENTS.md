@@ -1,4 +1,4 @@
-# ai-skills
+# vanstack
 
 Each top-level directory is one skill with a `SKILL.md` entry point. The directories are symlinked into the global skill folders that `README.md` lists, so an edit here takes effect in every host.
 

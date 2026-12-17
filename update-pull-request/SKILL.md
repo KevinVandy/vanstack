@@ -5,7 +5,7 @@ description: Use this skill anytime a pull request is getting updated with new c
 
 # Update pull requests
 
-Before starting, load the `unslop` skill. For the title, description, and visual evidence, follow those sections of the `create-pull-request` skill unless the user gives different instructions.
+Before starting, load the `unslop` skill. For the title, description, and visual evidence, follow the `create-pull-request` references unless the user gives different instructions: [title.md](../create-pull-request/references/title.md), [description.md](../create-pull-request/references/description.md), and [visual-evidence.md](../create-pull-request/references/visual-evidence.md).
 
 ## Inspect the current PR
 
@@ -27,11 +27,11 @@ After every push to the PR branch, load and follow the `babysit-pull-request` sk
 
 ## Refresh PR metadata
 
-After each push, compare the PR title and description with the complete diff. Update either field when follow-up commits make it incomplete, inaccurate, or inconsistent with the `create-pull-request` format. Do not add implementation history or describe changes that are absent from the final diff.
+After each push, compare the PR title and description with the complete diff. Update either field when follow-up commits make it incomplete, inaccurate, or inconsistent with those references. Do not add implementation history or describe changes that are absent from the final diff.
 
-When a deployment check reports a branch preview URL after the PR was created, add it as the `create-pull-request` description rules say.
+When a deployment check reports a branch preview URL after the PR was created, add it as [description.md](../create-pull-request/references/description.md) says.
 
-When a push changes shipped library code, measure again and update the `Bundle size` section as the `create-pull-request` skill describes.
+When a push changes shipped library code, measure again with the `bundle-size` skill and update the `Bundle size` section.
 
 ## Keep the GitHub issue current
 
