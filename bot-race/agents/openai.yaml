@@ -1,0 +1,5 @@
+interface:
+  display_name: "Bot race"
+  short_description: "Blind multi-model optimization race with benchmarks and council review"
+policy:
+  allow_implicit_invocation: false
