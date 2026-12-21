@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Run isolated sub-agents from different models against the same optimization goal, score them on a shared benchmark across four structured rounds, pick the winner, and verify it with a fresh `council` review.
 
-Before starting, load `sub-agents` for launching cross-provider racers, `tdd` for baseline and regression tests, and `bundle-size` when the target is published library code.
+Before starting, load `model-choice` for picking and launching cross-provider racers, `tdd` for baseline and regression tests, and `bundle-size` when the target is published library code.
 
 ## Default metric priority
 
@@ -28,13 +28,20 @@ All five matter. Code can be slightly harder to read when it buys real wins on m
 - **Race directory.** Keep temporary race artifacts (benchmark script, per-round JSON results, exported patches, chart generator, HTML charts) in a dedicated directory outside tracked repo files, such as `/tmp/bot-race-<id>/`. Never commit race artifacts to the repository.
 - **Git hygiene.** Commit baseline tests on the base branch as `<base-sha>` before Round 1. Racers add new commits per round (subjects `round-1`, `round-2`, `round-4`) and never amend or rebase. Before measuring any round, verify `git -C <worktree> status --short` is empty and `HEAD` equals the reported SHA (otherwise send it back or mark `FAIL`), then tag the verified SHA (`bot-race/<id>/<racer>/round-<n>`) and record it in `round-<n>.json`. Export Round 3 diffs with `git diff --binary <base-sha>..<racer-head>`.
 - **Depth limit.** Stay strictly 1 sub-agent deep for the entire race. Racers never spawn sub-agents or council reviewers, including during Round 3 code reviews.
-- **Blind until Round 3, neutral labels until the end.** Share only benchmark numbers after Round 1, and share code only in Round 3. Use neutral labels (`Racer A`, `Racer B`, `Racer C`) in Round 1 to 4 tables, charts, and briefs so cross-reviews are not biased by model identity. Reveal the model mapping in the final report.
+- **Blind until Round 3, neutral labels until the end.** Share only benchmark numbers after Round 1, and share code only in Round 3. Use the neutral labels from the roster (`Racer A`, `Racer B`, and so on) in Round 1 to 4 tables, charts, and briefs so cross-reviews are not biased by model identity. Reveal the model mapping in the final report.
 - **No benchmark gaming.** Record protected paths (existing tests, size-limit configs) in `goal.md`. Before measuring each round, verify `git diff --stat <base-sha>..<sha> -- <protected paths>` is empty and confirm the benchmark script checksum is unchanged.
 - **Consistent visuals.** After each benchmark (Round 1, Round 2, Round 4, and final if council changes metrics), render a visual chart in the thread using [references/reports.md](references/reports.md) with consistent layout and series colors across rounds.
 
 ## Roster
 
-Default to the three providers and models in the `council` skill's roster at medium or high effort unless the user picks others. Use `sub-agents` fallbacks if a provider or model is unavailable, and note any substitutes in the report.
+The roster sets the number of racers. Take it from the first source that applies:
+
+1. **The user's instructions.** They can name the models, the count, or both. For a count alone, take models from the top of the `model-choice` multi-model roster, and start again from the top when the count is larger than the roster. Racers on the same model still get their own worktree, thread, and label.
+2. **The `model-choice` multi-model roster**, one racer per row, at its `bot-race` effort.
+
+Before Round 1, give each racer the next letter (`Racer A`, `Racer B`, and so on) and record the label, provider, model, and effort in `<race-dir>/roster.md`. Labels stay fixed for the whole race. Keep this file's path and contents out of racer briefs.
+
+Use the `model-choice` skill's fallbacks if a provider or model is unavailable, and note any substitutes in the report.
 
 Keep every healthy racer in all rounds. If a provider errors out or becomes unreachable mid-race, retain that racer's last verified commit SHA, continue with the remaining active roster, and report the incomplete round. If only 1 active racer remains, skip Round 3 cross-review; if 0 remain, stop and report the outage.
 

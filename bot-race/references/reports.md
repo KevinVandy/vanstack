@@ -12,11 +12,9 @@ Copy [`../scripts/render-chart.mjs`](../scripts/render-chart.mjs) into `<race-di
 
 - **Series colors and labels.** Assign each competitor one T3 theme chart variable and keep it fixed across every round:
   - Baseline: `var(--muted-foreground)`
-  - Racer A: `var(--chart-1)`
-  - Racer B: `var(--chart-2)`
-  - Racer C: `var(--chart-3)`
+  - Racers, in label order: `var(--chart-1)`, `var(--chart-2)`, and so on. Omit `color` in the chart JSON and the script assigns these, plus distinct generated colors past `var(--chart-6)`.
   - Winner badge: `var(--success)`
-  Use neutral labels (`Racer A`, `Racer B`, `Racer C`) in Round 1 to 4 charts, and reveal model names alongside the racer labels in `final-chart.html`.
+  Use the neutral racer labels in Round 1 to 4 charts, and reveal model names alongside the racer labels in `final-chart.html`.
 - **What to chart.** Show grouped horizontal bar charts (pure HTML/CSS or inline SVG, no external CDN requests) for:
   1. Primary goal / speed scenarios (label whether lower or higher is better, with exact values on bars)
   2. Bundle size delta (bytes and compression method, e.g. Brotli or gzip)
@@ -33,7 +31,7 @@ Copy [`../scripts/render-chart.mjs`](../scripts/render-chart.mjs) into `<race-di
 
 After the fresh `council` review finishes, render `final-chart.html` (if metrics changed since Round 4, or to show the full Round 1 to Final progression) and write the final report in the thread in this order:
 
-1. **Outcome, roster reveal, and winner.** Map each neutral label (`Racer A`, `Racer B`, `Racer C`) to its provider and model, name the winning racer/model (and which round commit won), why it won, and headline numbers vs. baseline.
+1. **Outcome, roster reveal, and winner.** Map each neutral label to its provider and model from `<race-dir>/roster.md`, name the winning racer/model (and which round commit won), why it won, and headline numbers vs. baseline.
 2. **Benchmark progression.** Compact table showing Baseline, Round 1, Round 2, Round 4 (mark `skipped` if early exit triggered), and Final (post-council) across the key metrics (correctness, speed, bundle size, memory), labeled with both racer letter and model name. Include the winning commit SHA and exact reproduction command.
 3. **How the final solution works.** Concise technical explanation of the architecture and key mechanisms.
 4. **Idea provenance.** Bullet list attributing specific mechanisms or fixes to the racer/model and round they came from (for example, "Keyup early-return guard from Racer C (Gemini) Round 2, simplified in Racer B (Codex) Round 4").

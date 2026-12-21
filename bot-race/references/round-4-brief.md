@@ -1,6 +1,6 @@
 # Round 4 brief: Synthesis and refinement
 
-Send this to each racer's existing thread after adding any Round 3 regression tests. Use neutral labels (`Racer A`, `Racer B`, `Racer C`) for any attribution.
+Send this to each racer's existing thread after adding any Round 3 regression tests. Use the neutral racer labels for any attribution.
 
 ```text
 This is the final race round.

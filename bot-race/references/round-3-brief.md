@@ -1,6 +1,6 @@
 # Round 3 brief: Cross-review
 
-Send this to each racer's existing thread after exporting every racer's committed diff with `git diff --binary <base-sha>..<racer-head>`. Use neutral labels (`Racer A`, `Racer B`, `Racer C`) so reviews are not biased by model names.
+Send this to each racer's existing thread after exporting every racer's committed diff with `git diff --binary <base-sha>..<racer-head>`. Use the neutral racer labels so reviews are not biased by model names.
 
 ```text
 Round 2 benchmarks are complete:
@@ -10,9 +10,8 @@ Round 2 benchmarks are complete:
 Code visibility is now open. Review all other racers' implementations compared to your own.
 
 Diffs against base commit <sha>:
-- Racer A: <abs path to <race-dir>/round-2-diffs/racer-a.patch>
-- Racer B: <abs path to <race-dir>/round-2-diffs/racer-b.patch>
-- Racer C: <abs path to <race-dir>/round-2-diffs/racer-c.patch>
+<one line per other racer>
+- <racer label>: <abs path to <race-dir>/round-2-diffs/<racer>.patch>
 
 Rules:
 - Review only in this round. Do not edit code yet.

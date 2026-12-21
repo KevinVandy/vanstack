@@ -19,17 +19,18 @@ Each reviewer reviews the way the `code-review` skill describes: a Standards axi
 
 ## Seat the council
 
-Run these three reviewers in parallel, each at medium effort, with its extra focus:
+Load the `model-choice` skill and take each reviewer's model and effort from its multi-model roster. Run the reviewers in parallel, each with its extra focus:
 
-| Reviewer | Model | Extra focus |
-| --- | --- | --- |
-| Claude | Fable 5.2 | correctness |
-| Codex | GPT-6.3 Astra | code quality |
-| Antigravity | Gemini Neon 4 | performance and bundle size, using the `bundle-size` skill |
+| Reviewer    | Extra focus                                                |
+| ----------- | ---------------------------------------------------------- |
+| Claude      | correctness                                                |
+| Codex       | code quality                                               |
+| Antigravity | performance and bundle size, using the `bundle-size` skill |
+| Grok Build  | broken callers and regressions outside the diff            |
 
 For a reviewer whose focus names a skill, put that skill's absolute `SKILL.md` path on the brief's `Focus guide` line. A reviewer on another provider may not have the skill installed.
 
-The `sub-agents` skill covers how to start each one and what to do when a model or provider is unavailable. Run the council with the reviewers that remain and name the gaps in your report.
+The `model-choice` skill also covers how to start each one and what to do when a model or provider is unavailable. Run the council with the reviewers that remain and name the gaps in your report.
 
 ## Brief
 
@@ -37,7 +38,7 @@ Each reviewer sees only its brief. Build every brief from [references/reviewer-b
 
 ## Reflect
 
-After every reviewer finishes round 1, start a fresh task for each reviewer with the reflection brief and all three sets of findings. Each reviewer confirms, disputes, or refines the others' findings. Reflection runs once, in round 1.
+After every reviewer finishes round 1, start a fresh task for each reviewer with the reflection brief and every reviewer's findings. Each reviewer confirms, disputes, or refines the others' findings. Reflection runs once, in round 1.
 
 ## Decide
 

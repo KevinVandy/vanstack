@@ -45,7 +45,7 @@ Playwright and the built-in browser stop at the edge of the page. A check needs 
 - a desktop app, such as an Electron app or a native simulator
 - a second window or app that the page hands off to
 
-Delegate that part to a computer use sub-agent. Load the `sub-agents` skill for the provider, model, and effort. In the brief, name the app or window, the exact steps, the state to confirm, and the folder for screenshots. Do everything inside the page yourself with the browser, and delegate only the steps beyond it.
+Delegate that part to a computer use sub-agent. Load the `model-choice` skill for the provider, model, and effort. In the brief, name the app or window, the exact steps, the state to confirm, and the folder for screenshots. Do everything inside the page yourself with the browser, and delegate only the steps beyond it.
 
 ## Report
 

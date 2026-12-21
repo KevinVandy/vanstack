@@ -31,11 +31,12 @@ F1 [blocker|should|nit] [standards|spec] <file>:<line> <issue>. Fix: <suggestion
 Send the round 1 brief, then append:
 
 ```text
-Three reviewers reviewed this change. Their findings follow, labeled by reviewer.
+<n> reviewers reviewed this change. Their findings follow, labeled by reviewer.
 
 <reviewer A findings>
 <reviewer B findings>
 <reviewer C findings>
+<one block per remaining reviewer>
 
 For each finding from the other reviewers, reply CONFIRM, DISPUTE, or REFINE with the code that supports your answer. Then list any new findings their work led you to, in the round 1 format. Finish with your VERDICT and SCORE, revised if your view changed.
 ```

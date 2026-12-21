@@ -6,34 +6,27 @@ This repository began with selected material from [TAC-Insight/sharable-skills](
 
 ## Install
 
-Clone the repository to a stable location, then symlink each skill into the global skill directory of each agent host:
+Clone the repository to a stable location, then run the link script:
+
+```sh
+git clone https://github.com/KevinVandy/vanstack.git ~/Documents/vanstack
+~/Documents/vanstack/link-skills.sh
+```
+
+The script symlinks each skill into the global skill folder of each agent host:
 
 - Claude Code: `~/.claude/skills`
 - Codex: `~/.codex/skills`
 - Antigravity: `~/.gemini/config/skills`
-- Grok: `~/.grok/skills`
+- Grok Build in T3 Code, and Cursor: `~/.cursor/skills`
+- Grok CLI: `~/.grok/skills`
 - OpenCode: `~/.config/opencode/skills`
 
-```sh
-git clone https://github.com/KevinVandy/vanstack.git ~/Documents/vanstack
+Run it again after you add, rename, remove, or pull a skill, because each skill needs its own link. It also removes links to skills that no longer exist. Restart active agent sessions afterward so they discover the change. To check the links without changing them, run `./link-skills.sh --check`.
 
-for dest in ~/.claude/skills ~/.codex/skills ~/.gemini/config/skills ~/.grok/skills ~/.config/opencode/skills; do
-  mkdir -p "$dest"
-  # Remove links to skills that no longer exist in this repository.
-  find "$dest" -maxdepth 1 -type l -lname "$HOME/Documents/vanstack/*" ! -exec test -e {} \; -delete
-  # Remove links left over from the old ai-skills path.
-  find "$dest" -maxdepth 1 -type l -lname "$HOME/Documents/ai-skills*" -delete
-  for skill in ~/Documents/vanstack/*/; do
-    ln -sfn "$skill" "$dest/$(basename "$skill")"
-  done
-done
-```
+T3 Code runs Grok Build through Cursor's SDK, so Grok Build reads Cursor's folders, not `~/.grok`. Grok Build, the Grok CLI, and OpenCode also read `~/.claude/skills`. The Grok CLI and OpenCode deduplicate skills by name, so the extra links are harmless.
 
-Run the loop again after you pull a new or removed skill, because each skill needs its own link. Restart active agent sessions after linking so they discover the skills.
-
-Grok and OpenCode also read `~/.claude/skills`. They deduplicate skills by name, so the extra links are harmless.
-
-Host-managed skills remain in place. If a destination already exists and is not a symlink, inspect it before replacing it.
+The script skips a destination that exists and is not a symlink. Inspect it before you replace it.
 
 ### Global instructions
 
@@ -41,7 +34,7 @@ Agents skip a skill for work they believe they already know. Add these lines to 
 
 - Claude Code: `~/.claude/CLAUDE.md`
 - Codex: `~/.codex/AGENTS.md`
-- Grok: `~/.grok/AGENTS.md`
+- Grok CLI: `~/.grok/AGENTS.md`
 - OpenCode: `~/.config/opencode/AGENTS.md`
 
 ```markdown
@@ -49,6 +42,8 @@ Before writing any prose for the user, load and follow the `unslop` skill.
 
 Before changing application code, load and follow the `make-code-changes` skill.
 ```
+
+Grok Build in T3 Code does not load any of these files. Add the lines to your user rules in Cursor's settings instead.
 
 ## Contribute
 

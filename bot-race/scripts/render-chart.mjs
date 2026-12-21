@@ -7,15 +7,14 @@
  * Usage:
  *   node render-chart.mjs <input.json> <output.html>
  *
- * Expected JSON shape:
+ * Expected JSON shape, with one "racers" entry per racer (any number; colors are assigned when omitted):
  * {
  *   "title": "Round 2 Benchmark",
  *   "subtitle": "Lower is better for latency and bundle delta",
  *   "racers": [
  *     { "id": "baseline", "label": "Baseline", "color": "var(--muted-foreground, #71717a)", "tests": "PASS" },
- *     { "id": "claude", "label": "Claude", "color": "var(--chart-1, #2563eb)", "tests": "PASS" },
- *     { "id": "codex", "label": "Codex", "color": "var(--chart-2, #16a34a)", "tests": "PASS", "winner": false },
- *     { "id": "gemini", "label": "Gemini", "color": "var(--chart-3, #d97706)", "tests": "PASS" }
+ *     { "id": "racer-a", "label": "Racer A", "tests": "PASS" },
+ *     { "id": "racer-b", "label": "Racer B", "tests": "PASS", "winner": false }
  *   ],
  *   "groups": [
  *     {
@@ -23,7 +22,7 @@
  *       "unit": "us",
  *       "lowerIsBetter": true,
  *       "scenarios": [
- *         { "label": "Typing (1,000 shortcuts)", "values": { "baseline": 184, "claude": 18, "codex": 13, "gemini": 11 } }
+ *         { "label": "Typing (1,000 shortcuts)", "values": { "baseline": 184, "racer-a": 18, "racer-b": 13 } }
  *       ]
  *     },
  *     {
@@ -32,7 +31,7 @@
  *       "signed": true,
  *       "lowerIsBetter": true,
  *       "scenarios": [
- *         { "label": "Core entry", "values": { "baseline": 0, "claude": -40, "codex": 332, "gemini": 440 } }
+ *         { "label": "Core entry", "values": { "baseline": 0, "racer-a": -40, "racer-b": 332 } }
  *       ]
  *     }
  *   ]
@@ -61,7 +60,9 @@ const DEFAULT_COLORS = [
 const resolveColor = (racer, racerIndex) => {
   if (racer.color) return racer.color
   if (racer.id === 'baseline') return 'var(--muted-foreground, #71717a)'
-  return DEFAULT_COLORS[racerIndex % DEFAULT_COLORS.length]
+  if (racerIndex < DEFAULT_COLORS.length) return DEFAULT_COLORS[racerIndex]
+  // Golden-angle steps keep hues distinct for any number of extra racers.
+  return `hsl(${Math.round((racerIndex * 137.508) % 360)} 65% 50%)`
 }
 
 const racerColorMap = new Map()

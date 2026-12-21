@@ -1,6 +1,6 @@
 # Round 2 brief: Blind iteration
 
-Send this to each racer's existing thread so it keeps its Round 1 context. Use neutral labels (`Racer A`, `Racer B`, `Racer C`) and share only benchmark numbers and pass/fail status, never code or implementation details from other racers.
+Send this to each racer's existing thread so it keeps its Round 1 context. Use the neutral racer labels and share only benchmark numbers and pass/fail status, never code or implementation details from other racers.
 
 ```text
 Round 1 benchmarks are complete. Here are the results across all competitors (baseline vs. each racer):

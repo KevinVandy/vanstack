@@ -51,7 +51,7 @@ Name real labels, field names, and values. A visual the brief leaves vague comes
 
 ## Delegate the page
 
-Load the `sub-agents` skill and use its entry for rich plan HTML. Give the sub-agent this brief, with the absolute paths filled in:
+Load the `model-choice` skill and use its entry for rich plan HTML. Give the sub-agent this brief, with the absolute paths filled in:
 
 ```text
 Build a rich plan page.
