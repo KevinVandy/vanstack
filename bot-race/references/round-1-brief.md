@@ -10,6 +10,7 @@ First step: run `git rev-parse HEAD` and confirm it equals `<base-sha>`. If it d
 Rules:
 - Read and edit only this worktree and its own branch. Do not inspect sibling worktrees or other branches (for example via `git log --all`).
 - Do not spawn sub-agents, delegates, or council reviewers.
+- Install dependencies inside this worktree. Do not symlink or copy `node_modules` from another checkout.
 - Do not push, open PRs, or touch unrelated files.
 - Do not game or overfit to the benchmark inputs, and do not weaken or skip existing tests or bundle-size limits.
 - Return only after all tests pass. If you hit a genuine blocker you cannot solve, report the failure honestly instead of weakening tests.

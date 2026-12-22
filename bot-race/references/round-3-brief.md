@@ -18,7 +18,7 @@ Rules:
 - Do not spawn sub-agents, delegates, or council reviewers. Do the full review yourself.
 
 For each other racer, report:
-1. Correctness issues or regressions (include exact file:line and a concrete reproduction scenario).
+1. Correctness issues or regressions (include exact file:line and a concrete reproduction scenario). Mark each one `common` if a real app, adapter, or plugin could hit it through documented or supported usage, or `contrived` if it needs code nobody would reasonably write.
 2. Benchmark-specific shortcuts, weakened checks, or performance, bundle size, and memory weak spots.
 3. Ideas worth borrowing or avoiding, and why.
 
