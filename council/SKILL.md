@@ -19,16 +19,7 @@ Each reviewer reviews the way the `code-review` skill describes: a Standards axi
 
 ## Seat the council
 
-Load the `model-choice` skill and take each reviewer's model and effort from its multi-model roster. Run the reviewers in parallel, each with its extra focus:
-
-| Reviewer    | Extra focus                                                |
-| ----------- | ---------------------------------------------------------- |
-| Claude      | correctness                                                |
-| Codex       | code quality                                               |
-| Antigravity | performance and bundle size, using the `bundle-size` skill |
-| Grok Build  | broken callers and regressions outside the diff            |
-
-For a reviewer whose focus names a skill, put that skill's absolute `SKILL.md` path on the brief's `Focus guide` line. A reviewer on another provider may not have the skill installed.
+Load the `model-choice` skill and take each reviewer's model and effort from its multi-model roster. Run one reviewer per row, in parallel. Give every reviewer the same brief and let each review the whole change its own way. Different models notice different things without being told where to look.
 
 The `model-choice` skill also covers how to start each one and what to do when a model or provider is unavailable. Run the council with the reviewers that remain and name the gaps in your report.
 

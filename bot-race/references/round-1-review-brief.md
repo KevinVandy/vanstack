@@ -1,6 +1,6 @@
 # Round 1 review brief
 
-Send this to each fresh reviewer after Round 1 is benchmarked. One reviewer covers every draft, so its scores are comparable. Take the seats and each seat's extra focus from the `council` skill. Leave out model names, benchmark rankings, and your own conclusions.
+Send this to each fresh reviewer after Round 1 is benchmarked. One reviewer covers every draft, so its scores are comparable. Take the seats from the `council` skill and send each one the same brief. Leave out model names, benchmark rankings, and your own conclusions.
 
 ```text
 Review only. Do not edit, commit, push, comment on GitHub, or start sub-agents.
@@ -12,8 +12,6 @@ Drafts, each a patch against that base:
 <one line per racer>
 - <racer label>: <abs path to <private-dir>/round-1-diffs/<racer>.patch>
 Checks: every draft passed the full test suite and matched the base output on the benchmark. <name any exceptions>
-Extra focus: <this reviewer's focus>
-Focus guide: <absolute path to the focus skill's SKILL.md, or omit this line>
 
 Behavior that differs from the base commit is the main thing to find. The existing tests already pass, so look where they do not: callbacks and their receivers, caching and invalidation, identity, mutation, ordering, large inputs that switch code paths, and code other features or adapters reach into.
 

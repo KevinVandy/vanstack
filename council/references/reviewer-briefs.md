@@ -11,8 +11,6 @@ Base: <sha>. Diff with `git diff <base>`, plus untracked files from `git status 
 Intent: <the request or spec, 1-3 sentences, with the issue link if any>
 Out of scope: <what this change deliberately leaves alone>
 Checks: <results; name any that were missing or already failing>
-Extra focus: <this reviewer's focus>
-Focus guide: <absolute path to the focus skill's SKILL.md; read it and apply it to this review. Omit this line when the focus names no skill.>
 
 Review on two axes. Standards: the project's documented rules (AGENTS.md, CLAUDE.md, CONTRIBUTING.md, standards docs) and maintainability problems the diff adds. Spec: whether the change does what the intent asks, without missing behavior or unrelated scope.
 Read surrounding code and callers. Find real bugs, broken callers, and mismatches with intent. Skip style that tooling already reports.
